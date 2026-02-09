@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SKILLNEST INSTITUTION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ================= HERO ATTRACTIVE EFFECTS ================= */
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center,
+                rgba(27,124,255,0.15),
+                transparent 65%);
+            animation: heroGlow 4s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes heroGlow {
+            from { opacity: 0.4; }
+            to { opacity: 0.9; }
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #c9a227;
+            margin-bottom: 15px;
+            animation: textFloat 3s ease-in-out infinite;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes textFloat {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero h1::after {
+            content: "";
+            display: block;
+            width: 90px;
+            height: 3px;
+            background: linear-gradient(90deg, #b8961e, #e0c15a);
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 14px 36px;
+            font-size: 16px;
+            border-radius: 30px;
+            border: none;
+            background: linear-gradient(135deg, #1b7cff, #00c6ff);
+            color: #fff;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(27,124,255,0.6); }
+            70% { box-shadow: 0 0 0 18px rgba(27,124,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(27,124,255,0); }
+        }
+
+        .hero button:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-video {
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero-video video {
+            width: 100%;
+            display: block;
+        }
+
+        /* ================= INFO BOX STYLES ================= */
+
+        .info-box {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .info-box:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes boxBounce {
+            0% { transform: scale(0.96); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .info-box.clicked {
+            animation: boxBounce 0.4s ease;
+        }
+
+        .info-box h2 {
+            color: #0b2c55;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .info-box p {
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box ul li {
+            margin-bottom: 8px;
+        }
+
+        .info-box ul li::before {
+            content: "✔";
+            color: #1b7cff;
+            margin-right: 8px;
+        }
+
+        /* ================= PURE CSS GLITTER (ADDED ONLY) ================= */
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            background:
+                radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1.5px 1.5px at 25% 70%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 40% 40%, rgba(255,255,255,1), transparent),
+                radial-gradient(1.8px 1.8px at 60% 15%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(2px 2px at 75% 80%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1.6px 1.6px at 90% 50%, rgba(255,255,255,0.8), transparent);
+            animation: glitterMove 35s linear infinite;
+        }
+
+        @keyframes glitterMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(-400px); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="logo.png" alt="SkillNest Logo" style="height:45px;">
+        <span>SKILLNEST INSTITUTION</span>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="student-testimonials.html">Testimonials</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Welcome to SKILLNEST INSTITUTION</h1>
+        <p>Believe you can and you're halfway there!!</p>
+        <button onclick="location.href='courses.html'">Explore Courses</button>
+    </div>
+
+    <div class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="videos/skillnest.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</section>
+
+<section class="section visible">
+    <div class="info-box">
+        <h2>Our Vision</h2>
+        <p>To become a trusted and leading educational institute that nurtures students with strong academic knowledge and professional skills.</p>
+        <p>To inspire lifelong learning, innovation, and confidence among students to face global challenges.</p>
+        <p>To contribute to society by producing skilled, ethical, and responsible professionals.</p>
+    </div>
+
+    <div class="info-box">
+        <h2>Our Mission</h2>
+        <p>To provide high-quality, industry-relevant education through experienced faculty and modern teaching methodologies.</p>
+        <p>To focus on practical learning, hands-on training, and real-world applications.</p>
+        <p>To support students with continuous mentoring, guidance, and career development.</p>
+    </div>
+
+    <div class="info-box">
+        <h2>Why Choose SkillNest?</h2>
+        <ul>
+            <li>Highly experienced and dedicated trainers</li>
+            <li>Affordable and transparent fee structure</li>
+            <li>Practical and project-based learning approach</li>
+            <li>Personalized attention and doubt-clearing sessions</li>
+            <li>Career guidance, placement support, and skill development</li>
+        </ul>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>© 2026 SKILLNEST Institute. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    document.querySelectorAll('.info-box').forEach(box => {
+        box.addEventListener('click', () => {
+            box.classList.remove('clicked');
+            void box.offsetWidth;
+            box.classList.add('clicked');
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - SKILLNEST INSTITUTION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ===================== GLITTER BACKGROUND (ADDED ONLY) ===================== */
+
+        body {
+            position: relative;
+            background: linear-gradient(135deg, #0b1c2d, #102a43, #0b1c2d);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1.5px 1.5px at 55% 35%, rgba(255,215,0,0.9), transparent),
+                radial-gradient(1px 1px at 75% 70%, rgba(173,216,230,0.9), transparent),
+                radial-gradient(2px 2px at 85% 20%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 35% 80%, rgba(255,215,0,0.8), transparent);
+            background-size: 120px 120px;
+            animation: glitterFloat 14s linear infinite;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center,
+                rgba(255,255,255,0.08),
+                transparent 65%);
+            animation: shimmerPulse 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes glitterFloat {
+            from { transform: translateY(0); }
+            to { transform: translateY(-220px); }
+        }
+
+        @keyframes shimmerPulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+            100% { opacity: 0.3; }
+        }
+
+        /* ===================== EXISTING STYLES (UNCHANGED) ===================== */
+
+        .about-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            gap: 15px;
+            align-items: stretch;
+        }
+
+        .about-box img {
+            width: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .about-box-content {
+            flex: 1;
+        }
+
+        .about-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #222;
+        }
+
+        .about-box i {
+            color: #0077ff;
+            font-size: 20px;
+        }
+
+        .about-box ul {
+            margin-left: 20px;
+        }
+
+        .about-box li {
+            margin-bottom: 6px;
+        }
+
+        .about-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        @keyframes boxBounce {
+            0% { transform: scale(0.96); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .about-box.clicked {
+            animation: boxBounce 0.4s ease;
+        }
+
+        /* ===== Responsive Enhancements ===== */
+        @media (max-width: 768px) {
+            .about-box {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .about-box img {
+                width: 100%;
+                height: auto;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="logo.png" alt="Institute Logo" style="height:40px;">
+        <span>SKILLNEST INSTITUTION</span>
+    </div>
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="student-testimonials.html">Testimonials</a>
+    </nav>
+</header>
+
+<section class="section gray visible">
+    <h2>What Makes Us Different?</h2>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-graduation-cap"></i> High-Quality Education</h3>
+            <ul>
+                <li>Experienced and qualified faculty</li>
+                <li>Industry-relevant curriculum</li>
+                <li>Balanced focus on theory and practice</li>
+            </ul>
+        </div>
+        <img src="images/high-quality-education.png" alt="Education Icon">
+    </div>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-user-tie"></i> Academic & Professional Development</h3>
+            <ul>
+                <li>Improves confidence and communication skills</li>
+                <li>Enhances problem-solving ability</li>
+                <li>Prepares students for professional environments</li>
+            </ul>
+        </div>
+        <img src="images/professional-development.png" alt="Professional Development">
+    </div>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-book-open"></i> Strong Learning Foundation</h3>
+            <ul>
+                <li>Well-structured course modules</li>
+                <li>Regular assessments and evaluations</li>
+                <li>Continuous learning improvement</li>
+            </ul>
+        </div>
+        <img src="images/learning-foundation.png" alt="Learning Foundation">
+    </div>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-laptop-code"></i> Practical & Hands-on Training</h3>
+            <ul>
+                <li>Real-time project exposure</li>
+                <li>Hands-on coding and practice sessions</li>
+                <li>Industry-oriented skill development</li>
+            </ul>
+        </div>
+        <img src="images/hands-on-training.png" alt="Hands-on Training">
+    </div>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-chalkboard-teacher"></i> Personalized Mentoring</h3>
+            <ul>
+                <li>Individual attention for every student</li>
+                <li>Regular doubt-clearing sessions</li>
+                <li>Friendly and supportive teaching approach</li>
+            </ul>
+        </div>
+        <img src="images/personalized-mentoring.png" alt="Mentoring">
+    </div>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-briefcase"></i> Career Support & Guidance</h3>
+            <ul>
+                <li>Resume and portfolio preparation</li>
+                <li>Interview training and mock sessions</li>
+                <li>Placement and career assistance</li>
+            </ul>
+        </div>
+        <img src="images/career-support.png" alt="Career Support">
+    </div>
+
+    <div class="about-box">
+        <div class="about-box-content">
+            <h3><i class="fa-solid fa-star"></i> Student Success First</h3>
+            <ul>
+                <li>Positive and motivating learning environment</li>
+                <li>Continuous support throughout the course</li>
+                <li>Focus on long-term career growth</li>
+            </ul>
+        </div>
+        <img src="images/student-success.png" alt="Student Success">
+    </div>
+
+</section>
+
+<footer class="footer">
+    <p>© 2026 SKILLNEST Institute. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    document.querySelectorAll('.about-box').forEach(box => {
+        box.addEventListener('click', () => {
+            box.classList.remove('clicked');
+            void box.offsetWidth;
+            box.classList.add('clicked');
+        });
+    });
+</script>
+</body>
+</html>

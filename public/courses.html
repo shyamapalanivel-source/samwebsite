@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses - SKILLNEST INSTITUTION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="logo.png" style="height:40px;">
+        <span>SKILLNEST INSTITUTION</span>
+    </div>
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="student-testimonials.html">Testimonials</a>
+    </nav>
+</header>
+
+<section class="section visible">
+<h2>Our Courses</h2>
+
+<div class="course-container">
+
+<div class="course-box">
+<i class="fa-solid fa-code fa-2x"></i>
+<h3>Web Development</h3>
+<p>HTML, CSS, JavaScript, and modern frameworks</p>
+<p><strong>Duration:</strong> 3 Months</p>
+<p><strong>Fees:</strong> ₹15,000</p>
+<button onclick="viewDetails('Web Development')">View Details</button>
+<button onclick="openQuickEnquiry('Web Development')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-brands fa-python fa-2x"></i>
+<h3>Python Programming</h3>
+<p>Beginner to advanced Python with projects</p>
+<p><strong>Duration:</strong> 2 Months</p>
+<p><strong>Fees:</strong> ₹12,000</p>
+<button onclick="viewDetails('Python Programming')">View Details</button>
+<button onclick="openQuickEnquiry('Python Programming')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-chart-line fa-2x"></i>
+<h3>Data Science</h3>
+<p>Analytics, Machine Learning, and AI basics</p>
+<p><strong>Duration:</strong> 4 Months</p>
+<p><strong>Fees:</strong> ₹25,000</p>
+<button onclick="viewDetails('Data Science')">View Details</button>
+<button onclick="openQuickEnquiry('Data Science')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-brands fa-java fa-2x"></i>
+<h3>Java Programming</h3>
+<p>Core Java, OOP concepts, and projects</p>
+<p><strong>Duration:</strong> 3 Months</p>
+<p><strong>Fees:</strong> ₹14,000</p>
+<button onclick="viewDetails('Java Programming')">View Details</button>
+<button onclick="openQuickEnquiry('Java Programming')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-brands fa-android fa-2x"></i>
+<h3>Android Development</h3>
+<p>Java & Kotlin, Android Studio, App Development</p>
+<p><strong>Duration:</strong> 3 Months</p>
+<p><strong>Fees:</strong> ₹16,000</p>
+<button onclick="viewDetails('Android Development')">View Details</button>
+<button onclick="openQuickEnquiry('Android Development')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-palette fa-2x"></i>
+<h3>Graphic Designing</h3>
+<p>Photoshop, Illustrator, Figma & UI/UX basics</p>
+<p><strong>Duration:</strong> 2 Months</p>
+<p><strong>Fees:</strong> ₹10,000</p>
+<button onclick="viewDetails('Graphic Designing')">View Details</button>
+<button onclick="openQuickEnquiry('Graphic Designing')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-bullhorn fa-2x"></i>
+<h3>Digital Marketing</h3>
+<p>SEO, SEM, Social Media, Content Marketing</p>
+<p><strong>Duration:</strong> 2 Months</p>
+<p><strong>Fees:</strong> ₹12,000</p>
+<button onclick="viewDetails('Digital Marketing')">View Details</button>
+<button onclick="openQuickEnquiry('Digital Marketing')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-brands fa-react fa-2x"></i>
+<h3>React JS</h3>
+<p>Frontend development using React framework</p>
+<p><strong>Duration:</strong> 2.5 Months</p>
+<p><strong>Fees:</strong> ₹18,000</p>
+<button onclick="viewDetails('React JS')">View Details</button>
+<button onclick="openQuickEnquiry('React JS')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-shield-halved fa-2x"></i>
+<h3>Cyber Security</h3>
+<p>Network security, ethical hacking</p>
+<p><strong>Duration:</strong> 3 Months</p>
+<p><strong>Fees:</strong> ₹20,000</p>
+<button onclick="viewDetails('Cyber Security')">View Details</button>
+<button onclick="openQuickEnquiry('Cyber Security')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-robot fa-2x"></i>
+<h3>Machine Learning</h3>
+<p>ML algorithms & real-world projects</p>
+<p><strong>Duration:</strong> 4 Months</p>
+<p><strong>Fees:</strong> ₹28,000</p>
+<button onclick="viewDetails('Machine Learning')">View Details</button>
+<button onclick="openQuickEnquiry('Machine Learning')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-cloud fa-2x"></i>
+<h3>Cloud Computing</h3>
+<p>AWS, Azure, GCP deployment</p>
+<p><strong>Duration:</strong> 3 Months</p>
+<p><strong>Fees:</strong> ₹22,000</p>
+<button onclick="viewDetails('Cloud Computing')">View Details</button>
+<button onclick="openQuickEnquiry('Cloud Computing')">Quick Enquiry</button>
+</div>
+
+<div class="course-box">
+<i class="fa-solid fa-brain fa-2x"></i>
+<h3>Artificial Intelligence</h3>
+<p>Neural networks & AI systems</p>
+<p><strong>Duration:</strong> 4 Months</p>
+<p><strong>Fees:</strong> ₹30,000</p>
+<button onclick="viewDetails('Artificial Intelligence')">View Details</button>
+<button onclick="openQuickEnquiry('Artificial Intelligence')">Quick Enquiry</button>
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+<p>© 2026 SKILLNEST Institute. All Rights Reserved.</p>
+</footer>
+
+<!-- QUICK ENQUIRY MODAL -->
+<div id="quickEnquiryModal" class="modal">
+    <div class="modal-content small">
+        <span class="close" onclick="closeQuickEnquiry()">&times;</span>
+
+        <h3>Quick Enquiry</h3>
+
+        <!-- ✅ FIXED (DO NOT REMOVE) -->
+        <p id="qe-course">Course Selected:</p>
+        
+
+        <input id="qe-name" placeholder="Your Name">
+        <input id="qe-email" placeholder="Your Email">
+        <input id="qe-phone" placeholder="Phone Number">
+
+        <button onclick="submitQuickEnquiry()">Submit</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+

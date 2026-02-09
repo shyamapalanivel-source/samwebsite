@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Details - SKILLNEST INSTITUTION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==================== NEW STYLING FOR ATTRACTIVE COURSE DETAILS ==================== */
+        #cd-details {
+            max-width: 950px;
+            margin: 0 auto;
+            background: linear-gradient(to right, #ffffff, #f0f5ff);
+            padding: 35px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        #cd-details:hover {
+            transform: scale(1.02);
+        }
+
+        #cd-title {
+            text-align: center;
+            font-size: 36px;
+            color: #0b2c55;
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        #cd-details p {
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        #cd-details strong {
+            color: #1b4f9c;
+        }
+
+        .cd-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cd-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 40px rgba(27,127,255,0.2);
+        }
+
+        .cd-card h3 {
+            font-size: 22px;
+            color: #0b2c55;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #1b7cff;
+            padding-bottom: 5px;
+        }
+
+        .collapsible {
+            cursor: pointer;
+            padding: 10px 15px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0b2c55;
+            background: linear-gradient(to right, #e0ebff, #ffffff);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: background 0.3s;
+        }
+
+        .collapsible:hover {
+            background: linear-gradient(to right, #cce0ff, #ffffff);
+        }
+
+        .content {
+            padding: 0 15px;
+            display: none;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .content ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .content li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 22px;
+        }
+
+        .content li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #1b7cff;
+        }
+
+        .cd-highlight {
+            display: flex;
+            justify-content: space-around;
+            background: #1b7cff;
+            color: white;
+            padding: 15px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cd-highlight span {
+            margin: 5px 15px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            #cd-details {
+                padding: 25px 15px;
+            }
+
+            #cd-title {
+                font-size: 28px;
+            }
+
+            .cd-highlight span {
+                margin: 8px 5px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="logo.png" style="height:40px;">
+        <span>SKILLNEST INSTITUTION</span>
+    </div>
+</header>
+
+<section class="section visible">
+<h2 id="cd-title"></h2>
+
+<div id="cd-details">
+    <div class="cd-highlight">
+        <span><i class="fa-solid fa-hourglass-half"></i> Duration: <span id="cd-duration"></span></span>
+        <span><i class="fa-solid fa-indian-rupee-sign"></i> Fees: <span id="cd-fees"></span></span>
+    </div>
+
+    <div class="cd-card">
+        <button class="collapsible"><i class="fa-solid fa-star"></i> Advantages / Benefits</button>
+        <div class="content">
+            <ul id="cd-benefits"></ul>
+        </div>
+    </div>
+
+    <div class="cd-card">
+        <button class="collapsible"><i class="fa-solid fa-book"></i> Curriculum</button>
+        <div class="content">
+            <ul id="cd-curriculum"></ul>
+        </div>
+    </div>
+</div>
+</section>
+
+<footer class="footer">
+<p>© 2026 SKILLNEST Institute. All Rights Reserved.</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const course = params.get('course');
+
+const fullCourseData = {
+
+"Web Development":{
+duration:"3 Months",
+fees:"₹15,000",
+benefits:[
+"Learn to design and develop fully responsive websites using modern web technologies.",
+"Gain hands-on experience by creating real-world frontend and backend applications.",
+"Understand complete website development workflow followed in IT companies.",
+"Build a professional portfolio showcasing multiple live projects.",
+"Master Git and GitHub for version control and collaborative development.",
+"Improve debugging, optimization, and cross-browser compatibility skills."
+],
+curriculum:[
+"HTML5 and CSS3 for semantic structure and responsive layouts.",
+"JavaScript fundamentals including DOM manipulation and ES6 features.",
+"Advanced JavaScript concepts for scalable applications.",
+"React JS for building fast and interactive user interfaces.",
+"Backend development using Node.js and Express.",
+"MongoDB database integration and deployment basics.",
+"Industry-level capstone project."
+]
+},
+
+"Python Programming":{
+duration:"2 Months",
+fees:"₹12,000",
+benefits:[
+"Develop strong programming fundamentals and logical thinking skills.",
+"Create automation scripts to reduce manual and repetitive tasks.",
+"Apply Python for web development, data handling, and scripting.",
+"Strengthen problem-solving skills through practical exercises.",
+"Prepare for internships and entry-level Python developer roles."
+],
+curriculum:[
+"Python syntax, variables, loops, and control statements.",
+"Object-Oriented Programming concepts in Python.",
+"File handling and data storage techniques.",
+"Web development using Django or Flask framework.",
+"Mini projects and real-world use cases.",
+"API integration and automation scripting."
+]
+},
+
+"Data Science":{
+duration:"4 Months",
+fees:"₹25,000",
+benefits:[
+"Learn to analyze, clean, and interpret large datasets efficiently.",
+"Work on real-world datasets to solve business problems.",
+"Understand machine learning models and predictive analytics.",
+"Create insightful visualizations for data-driven decisions.",
+"Build a strong data science portfolio for job opportunities."
+],
+curriculum:[
+"Statistics and probability for data analysis.",
+"NumPy and Pandas for data manipulation.",
+"Data cleaning and exploratory data analysis.",
+"Data visualization using Matplotlib and Seaborn.",
+"Machine learning fundamentals.",
+"Capstone project with real datasets."
+]
+},
+
+"Java Programming":{
+duration:"3 Months",
+fees:"₹14,000",
+benefits:[
+"Build a strong foundation in object-oriented programming concepts.",
+"Develop enterprise-level Java applications.",
+"Improve coding efficiency and logical reasoning.",
+"Prepare for Java interviews and technical assessments.",
+"Gain hands-on experience through real-time projects."
+],
+curriculum:[
+"Core Java fundamentals and syntax.",
+"OOP concepts such as inheritance and polymorphism.",
+"Collections framework and exception handling.",
+"JDBC and database connectivity.",
+"Mini project implementation."
+]
+},
+
+"Android Development":{
+duration:"3 Months",
+fees:"₹16,000",
+benefits:[
+"Design and develop fully functional Android applications.",
+"Learn Java and Kotlin for Android development.",
+"Understand Android Studio tools and debugging techniques.",
+"Create applications ready for Google Play Store deployment.",
+"Work with APIs, databases, and real devices."
+],
+curriculum:[
+"Android Studio setup and project structure.",
+"UI design using XML and Material Design.",
+"Activity lifecycle and navigation.",
+"API integration and Firebase database.",
+"Final Android application project."
+]
+},
+
+"Graphic Designing":{
+duration:"2 Months",
+fees:"₹10,000",
+benefits:[
+"Develop creative visual communication skills.",
+"Design professional graphics for digital and print media.",
+"Build a strong design portfolio for jobs and freelancing.",
+"Understand branding, typography, and color theory.",
+"Use industry-standard design tools effectively."
+],
+curriculum:[
+"Adobe Photoshop for image editing.",
+"Adobe Illustrator for vector design.",
+"Figma for UI/UX and interface design.",
+"Brand identity and layout design."
+]
+},
+
+"Digital Marketing":{
+duration:"2 Months",
+fees:"₹12,000",
+benefits:[
+"Learn how to grow businesses using digital platforms.",
+"Understand SEO techniques to improve search rankings.",
+"Run paid advertising campaigns effectively.",
+"Analyze marketing performance using analytics tools.",
+"Prepare for digital marketing job roles."
+],
+curriculum:[
+"Search Engine Optimization strategies.",
+"Search Engine Marketing and Google Ads.",
+"Social media marketing campaigns.",
+"Content and email marketing."
+]
+},
+
+"React JS":{
+duration:"2.5 Months",
+fees:"₹18,000",
+benefits:[
+"Build modern single-page applications using React.",
+"Understand reusable component-based architecture.",
+"Improve performance and user experience.",
+"Integrate APIs and manage dynamic data.",
+"Gain industry-ready frontend development skills."
+],
+curriculum:[
+"JSX syntax and component fundamentals.",
+"Props, state management, and hooks.",
+"Lifecycle methods and routing.",
+"API integration and project development."
+]
+},
+
+"Cyber Security":{
+duration:"3 Months",
+fees:"₹20,000",
+benefits:[
+"Understand cyber threats and security principles.",
+"Learn ethical hacking tools and techniques.",
+"Secure networks and systems from attacks.",
+"Prepare for cybersecurity certifications.",
+"Gain hands-on security tool experience."
+],
+curriculum:[
+"Networking and security fundamentals.",
+"Linux and Kali Linux tools.",
+"Ethical hacking basics.",
+"Vulnerability assessment and penetration testing."
+]
+},
+
+"Machine Learning":{
+duration:"4 Months",
+fees:"₹28,000",
+benefits:[
+"Understand machine learning algorithms and workflows.",
+"Build predictive models using real datasets.",
+"Apply ML concepts to real-world problems.",
+"Improve analytical and programming skills.",
+"Prepare for AI and ML career opportunities."
+],
+curriculum:[
+"Python for machine learning.",
+"Supervised and unsupervised learning.",
+"Model training and evaluation.",
+"Final machine learning project."
+]
+},
+
+"Cloud Computing":{
+duration:"3 Months",
+fees:"₹22,000",
+benefits:[
+"Understand cloud infrastructure and service models.",
+"Deploy applications on AWS, Azure, and GCP.",
+"Learn cloud security and scalability concepts.",
+"Gain DevOps and deployment knowledge.",
+"Prepare for cloud certification paths."
+],
+curriculum:[
+"Cloud computing fundamentals.",
+"AWS services such as EC2 and S3.",
+"Cloud networking and storage.",
+"CI/CD and DevOps basics."
+]
+},
+
+"Artificial Intelligence":{
+duration:"4 Months",
+fees:"₹30,000",
+benefits:[
+"Understand core artificial intelligence concepts.",
+"Build intelligent systems using AI techniques.",
+"Learn neural networks and deep learning basics.",
+"Work on AI-based real-world projects.",
+"Prepare for advanced AI career roles."
+],
+curriculum:[
+"Introduction to artificial intelligence.",
+"Neural networks and deep learning.",
+"Natural Language Processing basics.",
+"AI capstone project."
+]
+}
+
+};
+
+if(course && fullCourseData[course]){
+    document.getElementById("cd-title").innerText = course;
+    document.getElementById("cd-duration").innerText = fullCourseData[course].duration;
+    document.getElementById("cd-fees").innerText = fullCourseData[course].fees;
+
+    fullCourseData[course].benefits.forEach(b=>{
+        const li=document.createElement("li");
+        li.innerText=b;
+        document.getElementById("cd-benefits").appendChild(li);
+    });
+
+    fullCourseData[course].curriculum.forEach(c=>{
+        const li=document.createElement("li");
+        li.innerText=c;
+        document.getElementById("cd-curriculum").appendChild(li);
+    });
+}
+
+document.querySelectorAll(".collapsible").forEach(btn=>{
+    btn.addEventListener("click",function(){
+        const content=this.nextElementSibling;
+        content.style.display=content.style.display==="block"?"none":"block";
+    });
+});
+</script>
+</body>
+</html>
